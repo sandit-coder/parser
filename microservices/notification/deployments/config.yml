@@ -1,0 +1,16 @@
+adapters:
+  secondary:
+    kafka:
+      hosts: kafka:19092
+      consumer_group: "resukai-backend"
+    sms:
+      api_key: "dasda"
+      from: "+34411431"
+    email:
+      host: mailhog
+      port: 1025
+      from_email: egor2009vit@gmail.com
+      password: ""
+      username: ""
+
+

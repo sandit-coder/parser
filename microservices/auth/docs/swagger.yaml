@@ -1,0 +1,224 @@
+basePath: /
+definitions:
+  auth.getUsersResponse:
+    properties:
+      has_more:
+        type: boolean
+      items:
+        items:
+          $ref: '#/definitions/dto.UserListItem'
+        type: array
+      next_cursor:
+        type: string
+      total:
+        type: integer
+    type: object
+  dto.UserListItem:
+    properties:
+      credential:
+        type: string
+      credential_type:
+        type: string
+      id:
+        type: string
+      user_type:
+        type: string
+    type: object
+  requests.Login:
+    properties:
+      credential:
+        type: string
+      type:
+        type: string
+    required:
+    - credential
+    - type
+    type: object
+  requests.Verification:
+    properties:
+      code:
+        type: string
+      credential:
+        type: string
+      role:
+        type: string
+      type:
+        type: string
+    required:
+    - code
+    - credential
+    - role
+    - type
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: Authentication service
+  title: Hog Auth API
+  version: "1.0"
+paths:
+  /api/auth/v1/{provider}:
+    get:
+      description: Redirect to OAuth provider
+      parameters:
+      - description: OAuth Provider
+        in: path
+        name: provider
+        required: true
+        type: string
+      responses:
+        "302":
+          description: Redirect
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      summary: OAuth login
+      tags:
+      - auth
+  /api/auth/v1/{provider}/callback:
+    get:
+      description: Handle OAuth provider callback and issue tokens
+      parameters:
+      - description: OAuth Provider
+        in: path
+        name: provider
+        required: true
+        type: string
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      summary: OAuth callback
+      tags:
+      - auth
+  /api/auth/v1/login:
+    post:
+      consumes:
+      - application/json
+      description: Login with credential (email/phone/etc.)
+      parameters:
+      - description: Login request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/requests.Login'
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      summary: Login user
+      tags:
+      - auth
+  /api/auth/v1/logout:
+    post:
+      description: Invalidate refresh token and clear cookies
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      summary: Logout user
+      tags:
+      - auth
+  /api/auth/v1/refresh:
+    post:
+      description: Create new access token from refresh token cookie
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+        "401":
+          description: Unauthorized
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      summary: Refresh access token
+      tags:
+      - auth
+  /api/auth/v1/users:
+    get:
+      parameters:
+      - description: 'Курсор: ID последнего пользователя с предыдущей страницы (из
+          поля next_cursor предыдущего ответа)'
+        in: query
+        name: after_id
+        type: string
+      - description: Размер страницы (по умолчанию 20, максимум 100)
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/auth.getUsersResponse'
+      summary: Список пользователей (keyset-пагинация)
+      tags:
+      - users
+  /api/auth/v1/verification:
+    post:
+      consumes:
+      - application/json
+      description: Verify user with code
+      parameters:
+      - description: Verification request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/requests.Verification'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: User ID
+          schema:
+            type: string
+        "400":
+          description: Bad Request
+          schema:
+            type: string
+        "404":
+          description: Not Found
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      summary: Verify user
+      tags:
+      - auth
+swagger: "2.0"

@@ -1,0 +1,59 @@
+adapter:
+  primary:
+    fiber:
+      port: ":8080"
+      read_timeout: 5s
+      write_timeout: 5s
+      idle_timeout: 30s
+  secondary:
+    kafka_client:
+       hosts: "kafka:19092"
+
+oauth:
+  google:
+    client_id: "458648352066-dtar38jie0bbrc4nkprpkn0vhadb0ge5.apps.googleusercontent.com"
+    client_secret: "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"
+    redirect_url: "http://localhost:8080/api/auth/v1/google/callback"
+    scopes:
+      - "openid"
+      - "profile"
+      - "email"
+      - "prompt=select_account"
+
+infrastructure:
+  jwt:
+    private_key: |
+      -----BEGIN RSA PRIVATE KEY-----
+      MIIEpAIBAAKCAQEAx9biDqrLz02BVstGSu/29sVeR2Rk/lxnpOUsBmvtYr53OJg
+      DbM/J24XwpGtmBnX9xp6yGMsZ7ZBL1ZQ3t+8XliA3Pk6wJ+Xv3UkZUTBz6Tvi4M
+      e724c6iKbkqNuU0g2N6l1jaKbw0pCPsRCFX8QgK/LaTr9W3JUCtqPN1yS/RzPgb
+      N+DaOxZ4jFKVQiNUgcippPGZk92Xl/0RU6+T0bOkz8quu5wzKW7yG1omCHj1+P1
+      bBtIqKLk/dJaUcOrLti+6yNsyqHl67cQ5grJHzO7m/OvuQ2dMDlNcL3WWS/LHoU
+      mo7xr7Al6iBG27Sd/7wDCSWQxsCWxuRtGneZ5QwjuowIDAQABAoIBACEdCrVKeN
+      4fZiSnJz0omSAX4UDsMk3xqtzoeoyP2rSHggLXMY4YukaNYawk/bFpYMVGK5WvJ
+      ds3E1HPLxJj5GEkcnL5H/hkggQFZlQNNs+5dCUyA39jX4AgQ3h1din+Q/tHQT8o
+      lnQVrzG0Xp1ZRslxgtoUm4SOjnYMG4IgXS+jbfqmNftqD3fAoB+uy2Lbj3fb/+7
+      a0rsuu98GCK6jStSBykLvBk+a14z/hTSjvtMtmJB3KkOsphdjc5E067Bybhuxxh
+      PKfJQ4MpD5pzdSzmbQ4yTnW2nqf2xP1Y3Bl8AWAZqLS06YMdbJosb/O1L1hy38r
+      bd4aUZ6iXKVIeqE6cECgYEAyOIO338193SE634VsSk2FYgrzuAohlirwMKDiAtq
+      GHK6mAr3cm/oaY+7y9Asw15Lb2zWVzTxgyI31s0T3G9Y8G9EDK7iiYynTZxk9IP
+      J50/aKtwFIxUhuvSfrB3VScSy6otvSmHSRsBkyedgYJ7AK+JC9jlx1WQfZY3WDV
+      /bZeMCgYEA/quE6wU738NZpx8cLuxu+feInBirUHx7QeKHg86hTl8dhoSbFdOzh
+      cf8UysEEtDVJkw4faMyOwThXa23n/IA3DZzTnxE39Br7gXhL1TeQU/CM9VTDp1Q5
+      VDjn146QZFR2+aWJIZNZgowjH8Tpa4IUEIxZi0LCu2g/fMdFKMYsEECgYEApy5r
+      jlmCglT4ojwmtXBE0JqpStyHHXgCSMQZT0mgnIQvAoZt9VFpLSEv+6le96EsSql
+      boOww6x+5NQ0rsFMCw+b1zVBmvG7QdejopA5iJB3yxaSiqdXWYo9fq5CQh3oqJM
+      SydEcBB1zrBJWJQiAccuk1LVIViLBw6MWoFS1nnF0CgYEAvfhGK2Z5Fl7Lpr2vM
+      VWPJwm+Luq8CEsDSs9nVSwy6ZpMFQcgBLUpyla243dID50WEv5yeU3eb2Yhkta+
+      DiLg/2PiuZ47ZlU73Y8nPj5pmICdljrAPTuel6CyWzRX8ocrcATe5RoF7GMXegZ
+      lKobajrwBy304Kou+NxE+FSHgjcECgYAVTFPqrP8XfmpZRLsOMl9Di9oJzzBoBh
+      o+8RFIYUJazVN4RG0QQU1lGorZZvrcSJGTNU3u1uZLu01cOv4JGQoWNeCxUCYTm
+      qsPqrGNcSk/HwZZ/3NPNZpv2jEhbvNYp2krIY/Y8vMgdWHAkOlv4yXn8EsBQDz0/
+      jL/W68QGtzJ7A==
+      -----END RSA PRIVATE KEY-----
+
+  databases:
+    postgres:
+      dsn: "postgres://sandit:123123@hogauth_postgres:5432/hogauth?sslmode=disable"
+    redis:
+      dsn: "redis://:123123@hogauth_redis:6379/0"

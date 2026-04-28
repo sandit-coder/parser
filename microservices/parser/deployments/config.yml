@@ -1,0 +1,26 @@
+adapters:
+  primary: {}
+
+  secondary:
+    http:
+      port: ":8080"
+      read_timeout: 30s
+      write_timeout: 30s
+      idle_timeout: 60s
+
+    postgres:
+      dsn: "postgres://user:password@parser_postgres:5432/resukai?sslmode=disable"
+
+    llm:
+      api_key: ""
+      base_url: "https://api.openai.com/v1"
+      model: "gpt-4o-mini"
+
+    redis:
+      dsn: "redis://localhost:6379"
+
+parser_workers:
+  sites:
+    - name: hh.ru
+      url: "https://api.hh.ru/vacancies?text=golang&area=1&per_page=100"
+      interval: 1m
