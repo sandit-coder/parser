@@ -11,8 +11,8 @@ adapter:
 
 oauth:
   google:
-    client_id: "458648352066-dtar38jie0bbrc4nkprpkn0vhadb0ge5.apps.googleusercontent.com"
-    client_secret: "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"
+    client_id: ""
+    client_secret: ""
     redirect_url: "http://localhost:8080/api/auth/v1/google/callback"
     scopes:
       - "openid"
